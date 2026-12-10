@@ -1,6 +1,6 @@
 import java.awt.*;
 
-public class Saab95 extends Car {
+public class Saab95 extends Car implements Turbo {
 
     // only the saab has a turbo so it lives here instead of Car
     private boolean turboOn;
