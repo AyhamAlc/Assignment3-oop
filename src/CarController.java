@@ -1,44 +1,10 @@
 import javax.swing.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.util.ArrayList;
-
-/*
- * This class represents the Controller part in the MVC pattern.
- * Its responsibilities are to listen to the View and responds in a appropriate manner by
- * modifying the model state and the updating the view.
- */
 
 public class CarController {
-    // The delay (ms) corresponds to 20 updates/second (hz)
-    private final int delay = 50;
-    // The timer is started with a listener (see below) that executes the statements
-    // each step between delays.
-    private Timer timer = new Timer(delay, new TimerListener());
+
     private CarEnvironment environment;
     public CarController(CarEnvironment environment){
         this.environment = environment;
-    }
-    // The frame that represents this instance View of the MVC pattern
-    CarView frame;
-
-    public void startTimer() {
-        this.timer.start();
-    }
-
-    private class TimerListener implements ActionListener {
-        public void actionPerformed(ActionEvent e) {
-            environment.update();
-            for (Car car : environment.getCars()) {
-                int x = (int) Math.round(car.getPosX());
-                int y = (int) Math.round(car.getPosY());
-
-                frame.drawPanel.moveit(car, x, y);
-                // repaint() calls the paintComponent method of the panel
-                frame.drawPanel.revalidate();
-                frame.drawPanel.repaint();
-            }
-        }
     }
 
     void gas(int amount) {
@@ -93,5 +59,14 @@ public class CarController {
                 turbo.setTurboOff();
             }
         }
+    }
+    void addCar(){
+        Car car = Math.random() < 0.5 ? new Volvo240() : new Saab95();
+        car.setPosition(Math.random() * 700, Math.random() * 500);
+        environment.addCar(car);
+    }
+
+    void removeCar(){
+        environment.removeCar();
     }
 }

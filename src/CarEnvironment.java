@@ -1,15 +1,43 @@
 import java.util.ArrayList;
+import java.util.List;
+
 
 public class CarEnvironment {
     private final int maxX = 800 - 100;
     private final int maxY = (800 - 240) -60;
+    private List<CarObserver> observers = new ArrayList<>();
+
+
+    void addObserver(CarObserver observer){
+        observers.add(observer);
+    }
+
+    void removeObserver(CarObserver observer){
+        observers.remove(observer);
+    }
+
+    private void notifyObservers(){
+        for (CarObserver observer : observers){
+            observer.actOnCarsChanged(cars);
+        }
+    }
 
     private ArrayList<Car> cars = new ArrayList<>();
+    private static final int MAX_CARS = 10;
+
     ArrayList<Car> getCars(){
         return cars;
     }
     void addCar(Car car){
-        cars.add(car);
+        if (cars.size() < MAX_CARS) {
+            cars.add(car);
+        }
+    }
+
+    void removeCar(){
+        if (!cars.isEmpty()) {
+            cars.remove(cars.size() - 1);
+        }
     }
 
     void update(){
@@ -28,6 +56,7 @@ public class CarEnvironment {
                 car.startEngine();
             }
         }
+        notifyObservers();
     }
 
 }

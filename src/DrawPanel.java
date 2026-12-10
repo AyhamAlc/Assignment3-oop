@@ -3,29 +3,26 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.*;
+import java.util.List;
 
 // This panel represents the animated part of the view with the car images.
 
-public class DrawPanel extends JPanel {
+public class DrawPanel extends JPanel implements CarObserver{
     // Just a single image, TODO: Generalize
     BufferedImage volvoImage;
     // To keep track of a single car's position
-    Point volvoPoint = new Point();
+
 
     BufferedImage saabImage;
-    Point saabPoint = new Point();
+    private List<Car> cars = List.of();
+
+
 
     // TODO: Make this general for all cars
-    void moveit(Car car, int x, int y) {
-
-        if(car instanceof  Saab95){
-            saabPoint.x = x;
-            saabPoint.y = y;
-        }
-        else{
-            volvoPoint.x = x;
-            volvoPoint.y = y;
-        }
+    @Override
+    public void actOnCarsChanged(List<Car> cars){
+        this.cars = List.copyOf(cars);
+        repaint();
     }
 
     // Initializes the panel and reads the images
@@ -51,7 +48,11 @@ public class DrawPanel extends JPanel {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        g.drawImage(volvoImage, volvoPoint.x, volvoPoint.y, null);
-        g.drawImage(saabImage, saabPoint.x, saabPoint.y, null);// see javadoc for more info on the parameters
+        for (Car car : cars) {
+            int x = (int) Math.round(car.getPosX());
+            int y = (int) Math.round(car.getPosY());
+            BufferedImage img = (car instanceof Saab95) ? saabImage : volvoImage;
+            g.drawImage(img, x, y, null);
+        }
     }
 }
