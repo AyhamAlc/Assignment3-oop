@@ -61,11 +61,8 @@ public class CarController {
         }
     }
     void addCar(){
-        Car car = Math.random() < 0.5 ? new Volvo240() : new Saab95();
-        car.setPosition(Math.random() * 700, Math.random() * 500);
-        environment.addCar(car);
+        environment.addCar(CarFactory.createRandomCar());
     }
-
     void removeCar(){
         environment.removeCar();
     }

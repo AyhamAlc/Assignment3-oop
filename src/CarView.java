@@ -51,7 +51,7 @@ public class CarView extends JFrame {
     // TODO: Take a good look and make sure you understand (roughly) how these methods and components work
     private void initComponents(String title) {
         this.setTitle(title);
-        this.setPreferredSize(new Dimension(X,Y));
+        this.setPreferredSize(new Dimension(X, Y + 50));
         this.setLayout(new FlowLayout(FlowLayout.LEFT, 0, 0));
 
         this.add(drawPanel);
@@ -96,6 +96,8 @@ public class CarView extends JFrame {
         stopButton.setForeground(Color.black);
         stopButton.setPreferredSize(new Dimension(X/5-15,200));
         this.add(stopButton);
+        this.add(addCarButton);
+        this.add(removeCarButton);
 
         // This actionListener is for the gas button only
         // TODO: Create more for each component as necessary

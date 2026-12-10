@@ -9,10 +9,8 @@ void main() {
 
     // Instance of this class
     CarEnvironment environment = new CarEnvironment();
-    environment.addCar(new Volvo240());
-    Saab95 saab = new Saab95();
-    saab.setPosition(685.0, 00.0);
-    environment.addCar(saab);
+    environment.addCar(CarFactory.createVolvo240());
+    environment.addCar(CarFactory.createSaab95());
 
     // Start a new view and send a reference to the controller
     CarController cc = new CarController(environment);
