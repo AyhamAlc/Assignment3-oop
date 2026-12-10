@@ -18,7 +18,7 @@ public class DrawPanel extends JPanel implements CarObserver{
 
     // TODO: Make this general for all cars
     void moveit(Car car, int x, int y) {
-        if(car instanceof  Saab95){
+        if(car instanceof Turbo){
             saabPoint.x = x;
             saabPoint.y = y;
         }
